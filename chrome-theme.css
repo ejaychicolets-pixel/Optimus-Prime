@@ -1,0 +1,14 @@
+/* Optimus Prime chrome theme: black console with a silver, chrome finish.
+   Colour comes from a grayscale filter, so every panel keeps its layout and only the tint changes. */
+html,body{background:#000!important}
+.console-bg{background:#000!important}
+/* every top-level block: the log rain, the console, and the floating panels */
+body>*{filter:grayscale(.92) contrast(1.06)}
+
+/* Title: chrome gradient text */
+.brand .ttl,.hud-top .ttl{background:linear-gradient(180deg,#ffffff 0%,#c3cbd4 42%,#6c7682 58%,#eef2f6 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+
+/* Settings button: the chrome paper plane on black */
+#setbtn{background:radial-gradient(circle at 50% 35%,#1d1d1d,#000 72%)!important;border-color:rgba(230,236,242,.6)!important;box-shadow:0 0 14px rgba(230,236,242,.22),inset 0 0 8px rgba(255,255,255,.08)!important;color:#e6ecf2!important}
+#setbtn:hover{border-color:#ffffff!important;box-shadow:0 0 20px rgba(255,255,255,.35)!important}
+#setbtn img{width:30px;height:30px;border-radius:50%;object-fit:cover;pointer-events:none;display:block}

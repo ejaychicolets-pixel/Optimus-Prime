@@ -1,0 +1,11 @@
+/* Loading-style bars: the stripes beside the title and the footer stripes keep running,
+   like a system that is busy. The footer bar also breathes in width. */
+@keyframes hudRunTop{from{background-position:0 0}to{background-position:-18px 0}}
+@keyframes hudRunFoot{from{background-position:0 0}to{background-position:-10px 0}}
+@keyframes hudPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes hudBreathe{0%,100%{width:12px;opacity:.4}50%{width:42px;opacity:1}}
+
+.hud-stripes{background-size:18px 100%!important;animation:hudRunTop .8s linear infinite,hudPulse 1.6s ease-in-out infinite}
+.foot i{background-size:10px 100%;animation:hudRunFoot .6s linear infinite,hudBreathe 2s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){.hud-stripes,.foot i{animation:none}}

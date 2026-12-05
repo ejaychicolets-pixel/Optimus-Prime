@@ -1,0 +1,34 @@
+/* Optimus Prime reminders: launch button, panel and the alert banner */
+#rm-launch{display:block;width:100%;margin:0 0 10px;padding:9px 10px;background:#031018;color:#2ad4ff;border:1px solid #2ad4ff;border-radius:8px;font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-align:left;cursor:pointer}
+#rm-launch:hover{background:#06222f}
+#rm-launch.on{border-color:#ffcf5a;color:#ffcf5a;background:#1a1405}
+#rm-launch.float{position:fixed;left:12px;bottom:100px;width:auto;z-index:9990}
+
+.rm-ov{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,4,8,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rm-ov[hidden]{display:none}
+.rm-box{width:min(440px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;padding:16px;background:linear-gradient(150deg,#04202b,#02090d);border:1px solid #2ad4ff;border-radius:8px;color:#e8f8ff;font:14px/1.45 system-ui,sans-serif}
+.rm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rm-head b{font:700 12px ui-monospace,monospace;letter-spacing:.2em;color:#ffcf5a}
+.rm-x{background:none;border:0;color:#8fc4d6;font-size:18px;line-height:1;padding:6px 8px;cursor:pointer}
+.rm-x:hover{color:#fff}
+.rm-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.rm-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(42,212,255,.3);border-radius:6px;background:rgba(25,200,255,.05)}
+.rm-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.rm-tx b{font-weight:600;color:#fff;word-break:break-word}
+.rm-tx small{color:#ffcf5a;font-size:12px}
+.rm-empty{margin:0;color:#9fcfe0;font-size:13px}
+.rm-form{display:flex;flex-direction:column;gap:8px}
+.rm-form input,.rm-form select{width:100%;min-height:42px;padding:9px 10px;background:#031018;color:#fff;border:1px solid rgba(42,212,255,.5);border-radius:6px;font:inherit;color-scheme:dark}
+.rm-go,.rm-alert-btns button.rm-go{padding:11px 12px;background:#19c8ff;color:#00131c;border:0;border-radius:6px;font:700 12px ui-monospace,monospace;letter-spacing:.14em;cursor:pointer}
+.rm-msg{margin:0;min-height:18px;font-size:12.5px;color:#6bffd6}
+.rm-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.rm-tools button,.rm-alert-btns button{padding:9px 11px;background:#031018;color:#2ad4ff;border:1px solid #2ad4ff;border-radius:6px;font:600 11px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer}
+.rm-fine{margin:12px 0 0;font-size:12px;color:#8fc4d6}
+
+.rm-alert{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:10070;width:min(420px,calc(100% - 24px));padding:14px 16px;background:linear-gradient(150deg,#2a1d04,#120b02);border:1px solid #ffcf5a;border-radius:10px;box-shadow:0 0 28px rgba(255,207,90,.35);color:#fff;display:flex;flex-direction:column;gap:6px;animation:rmIn .25s ease-out}
+.rm-alert small{font:700 10px ui-monospace,monospace;letter-spacing:.18em;color:#ffcf5a}
+.rm-alert b{font-size:17px;font-weight:600;word-break:break-word}
+.rm-alert-btns{display:flex;gap:8px;margin-top:6px}
+.rm-alert-btns button{flex:1}
+@keyframes rmIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.rm-alert{animation:none}}

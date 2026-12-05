@@ -1,0 +1,5 @@
+/* Wide console: the AI chat fills the full width of its area, and the Open Browser (web) button is hidden */
+.hud-chat{width:100%!important;max-width:none!important;justify-self:stretch!important}
+.hud-chat main,.hud-chat #log,.hud-chat .composer{width:100%!important;max-width:none!important}
+.hud-chat .msg{max-width:94%!important}
+.hud-quick [data-qa="browser"]{display:none!important}

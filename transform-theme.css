@@ -1,0 +1,89 @@
+/* Robotic / transformer look.
+   Boxes unfold on entry, jolt now and then, and their edges pulse. The corner brackets stretch and fold
+   in steps, and the AI orb gets the same moving corners. */
+
+/* Scanlines over the whole console (purely visual, never blocks taps) */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
+
+/* ---------- keyframes ---------- */
+@keyframes tfUnfold{0%{transform:scaleY(.04);opacity:0}35%{opacity:1}100%{transform:scaleY(1);opacity:1}}
+@keyframes tfJolt{0%,88%,100%{translate:0 0;skew:0deg}89%{translate:-3px 0;skew:-2deg}91%{translate:2px 0;skew:1deg}93%{translate:-1px 1px;skew:0deg}95%{translate:0 0}}
+@keyframes tfEdge{0%,100%{box-shadow:0 0 0 rgba(230,236,242,0)}50%{box-shadow:0 0 14px rgba(230,236,242,.28)}}
+@keyframes tfBracket{
+  0%,100%{background-size:14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px}
+  25%{background-size:30px 2px,2px 30px,14px 2px,2px 14px,14px 2px,2px 14px,30px 2px,2px 30px}
+  50%{background-size:30px 2px,2px 30px,30px 2px,2px 30px,30px 2px,2px 30px,30px 2px,2px 30px}
+  75%{background-size:14px 2px,2px 14px,30px 2px,2px 30px,14px 2px,2px 14px,14px 2px,2px 14px}}
+@keyframes tfScan{0%{top:-8%;opacity:0}10%{opacity:.8}90%{opacity:.8}100%{top:108%;opacity:0}}
+@keyframes tfGlitch{0%,90%,100%{transform:translate(0);filter:none}91%{transform:translate(-2px,0) skewX(8deg);filter:brightness(1.6)}93%{transform:translate(3px,0) skewX(-6deg)}95%{transform:translate(-1px,0);filter:brightness(1.3)}97%{transform:none;filter:none}}
+
+/* ---------- panels ---------- */
+.hud-panel{position:relative;transform-origin:50% 0;
+  animation:tfUnfold .9s cubic-bezier(.2,.8,.2,1) both,tfJolt 6s steps(1,end) 1.2s infinite,tfEdge 3.2s ease-in-out infinite}
+
+/* Corner brackets: each arm stretches and folds back in steps */
+.hud-panel::before{content:"";position:absolute;inset:4px;pointer-events:none;z-index:1;opacity:.75;
+  background:
+    linear-gradient(#e6ecf2,#e6ecf2) left top no-repeat,
+    linear-gradient(#e6ecf2,#e6ecf2) left top no-repeat,
+    linear-gradient(#e6ecf2,#e6ecf2) right top no-repeat,
+    linear-gradient(#e6ecf2,#e6ecf2) right top no-repeat,
+    linear-gradient(#e6ecf2,#e6ecf2) left bottom no-repeat,
+    linear-gradient(#e6ecf2,#e6ecf2) left bottom no-repeat,
+    linear-gradient(#e6ecf2,#e6ecf2) right bottom no-repeat,
+    linear-gradient(#e6ecf2,#e6ecf2) right bottom no-repeat;
+  background-size:14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px;
+  animation:tfBracket 4s steps(4,end) infinite}
+
+/* Scan sweep: a thin light bar moves down each panel */
+.hud-panel::after{content:"";position:absolute;left:0;right:0;height:2px;top:-8%;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(230,236,242,.9),transparent);
+  animation:tfScan 4.5s linear infinite}
+
+/* ---------- AI orb ---------- */
+.stage{overflow:visible}
+.stage::after{content:"";position:absolute;left:50%;top:50%;width:min(92%,60vh);aspect-ratio:1;translate:-50% -50%;
+  border-radius:50%;pointer-events:none;z-index:0;
+  border:1px dashed rgba(230,236,242,.18);animation:tfSpinStep 12s steps(24,end) infinite}
+@keyframes tfSpinStep{to{transform:rotate(360deg)}}
+
+/* ---------- title ---------- */
+.hud-top .ttl{animation:tfGlitch 5s steps(1,end) infinite}
+
+@media (prefers-reduced-motion:reduce){
+  body::after,.hud-panel,.hud-panel::before,.hud-panel::after,.stage::after,.hud-top .ttl{animation:none!important}
+  .hud-panel{transform:none}
+}
+
+/* ---------- metallic finish and smooth transitions ----------
+   Chrome edges on panels, a light sheen that crosses each panel, a shimmer on the title,
+   and eased transitions on every change so transforms, hovers and state changes glide. */
+@keyframes tfSheen{from{background-position:150% 0,0 0,0 0}to{background-position:-50% 0,0 0,0 0}}
+@keyframes tfShine{from{background-position:200% 50%}to{background-position:-100% 50%}}
+
+.hud-panel,#hand-control-panel,#ws-panel{
+  border:1px solid transparent!important;
+  background:
+    linear-gradient(105deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%) 0 0/250% 100% no-repeat,
+    linear-gradient(145deg,rgba(6,10,14,.9),rgba(1,2,4,.96)) padding-box,
+    linear-gradient(135deg,#ffffff,#6b7480 28%,#e9eef3 48%,#4a525c 70%,#ffffff) border-box;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease,opacity .5s ease,filter .5s ease;
+}
+.hud-panel{animation:tfUnfold .9s cubic-bezier(.2,.8,.2,1) both,tfJolt 6s steps(1,end) 1.2s infinite,tfEdge 3.2s ease-in-out infinite,tfSheen 5.5s linear infinite}
+
+/* Buttons: a soft metallic lift on hover and a quick press */
+button,.pill{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease,color .35s ease,background-color .35s ease}
+button:hover,.pill:hover{box-shadow:0 0 14px rgba(230,236,242,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+button:active,.pill:active{transform:translateY(1px) scale(.97)}
+
+/* Title: a chrome shine that moves across the letters */
+.hud-top .ttl{background-size:220% 100%;animation:tfGlitch 5s steps(1,end) infinite,tfShine 4.5s ease-in-out infinite}
+
+/* Messages and inputs ease in instead of popping */
+.msg,.hud-chat textarea,.hud-chat input{transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+
+@media (prefers-reduced-motion:reduce){
+  .hud-panel,#hand-control-panel,#ws-panel,.hud-top .ttl{animation:none!important}
+  button,.pill,.msg{transition:none!important}
+}
